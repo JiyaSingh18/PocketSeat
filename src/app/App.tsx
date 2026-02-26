@@ -10,12 +10,17 @@ import { NotificationsScreen } from "./components/NotificationsScreen";
 import { PowerScreen } from "./components/PowerScreen";
 import { ExtendedNavigation } from "./components/ExtendedNavigation";
 import { StarryBackground } from "./components/StarryBackground";
+import ComponentShowcase from "./components/ComponentShowcase";
 
-type AppState = "splash" | "pairing" | "main";
+type AppState = "splash" | "pairing" | "main" | "showcase";
 type MainScreen = "home" | "safety" | "locate" | "settings" | "comfort" | "notifications" | "power";
 
 export default function App() {
-  const [appState, setAppState] = useState<AppState>("splash");
+  // Check URL for showcase mode
+  const urlParams = new URLSearchParams(window.location.search);
+  const isShowcaseMode = urlParams.get('showcase') === 'true';
+  
+  const [appState, setAppState] = useState<AppState>(isShowcaseMode ? "showcase" : "splash");
   const [activeScreen, setActiveScreen] = useState<MainScreen>("home");
   const [underGlow, setUnderGlow] = useState(true);
   const [powerBank, setPowerBank] = useState(false);
@@ -34,6 +39,10 @@ export default function App() {
     setUnderGlow(true);
     setPowerBank(false);
   };
+
+  if (appState === "showcase") {
+    return <ComponentShowcase />;
+  }
 
   if (appState === "splash") {
     return <SplashScreen onConnect={handleConnect} />;
