@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Button } from './ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './ui/card';
 import { Badge } from './ui/badge';
@@ -21,7 +21,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '.
 import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from './ui/tooltip';
 import { 
   Home, Settings, Bell, Battery, MapPin, Shield, 
-  Wind, BarChart3, ChevronRight, Info 
+  Wind, BarChart3, ChevronRight, Info, Download 
 } from 'lucide-react';
 
 const ComponentShowcase = () => {
@@ -32,12 +32,30 @@ const ComponentShowcase = () => {
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 text-center">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">Component Library</h1>
-          <p className="text-lg text-slate-600">Premium IoT Companion App - All UI Components</p>
+          <p className="text-lg text-slate-600 mb-6">Premium IoT Companion App - All UI Components</p>
+          
+          <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg p-6 mb-6">
+            <h2 className="text-2xl font-bold mb-3">🎨 Easy Export Methods</h2>
+            <div className="grid md:grid-cols-3 gap-4 text-left">
+              <div className="bg-white/10 rounded p-4">
+                <h3 className="font-bold mb-2">Method 1: Right-Click</h3>
+                <p className="text-sm">Right-click any component card → "Save image as..."</p>
+              </div>
+              <div className="bg-white/10 rounded p-4">
+                <h3 className="font-bold mb-2">Method 2: Chrome DevTools</h3>
+                <p className="text-sm">Right-click → Inspect → Right-click element → "Capture node screenshot"</p>
+              </div>
+              <div className="bg-white/10 rounded p-4">
+                <h3 className="font-bold mb-2">Method 3: Browser Extension</h3>
+                <p className="text-sm">Use "Awesome Screenshot" or "GoFullPage" Chrome extension</p>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Buttons Section */}
         <Section title="Buttons" id="buttons">
-          <ComponentCard title="Button Variants">
+          <ComponentCard title="Button Variants" id="button-variants">
             <div className="flex flex-wrap gap-3">
               <Button>Default</Button>
               <Button variant="secondary">Secondary</Button>
@@ -48,7 +66,7 @@ const ComponentShowcase = () => {
             </div>
           </ComponentCard>
 
-          <ComponentCard title="Button Sizes">
+          <ComponentCard title="Button Sizes" id="button-sizes">
             <div className="flex flex-wrap items-center gap-3">
               <Button size="sm">Small</Button>
               <Button size="default">Default</Button>
@@ -57,7 +75,7 @@ const ComponentShowcase = () => {
             </div>
           </ComponentCard>
 
-          <ComponentCard title="Icon Buttons">
+          <ComponentCard title="Icon Buttons" id="button-icons">
             <div className="flex flex-wrap gap-3">
               <Button size="icon"><Home className="h-4 w-4" /></Button>
               <Button size="icon" variant="outline"><Settings className="h-4 w-4" /></Button>
@@ -69,7 +87,7 @@ const ComponentShowcase = () => {
 
         {/* Cards Section */}
         <Section title="Cards" id="cards">
-          <ComponentCard title="Basic Card">
+          <ComponentCard title="Basic Card" id="card-basic">
             <Card className="w-[350px]">
               <CardHeader>
                 <CardTitle>Card Title</CardTitle>
@@ -84,7 +102,7 @@ const ComponentShowcase = () => {
             </Card>
           </ComponentCard>
 
-          <ComponentCard title="Stats Card">
+          <ComponentCard title="Stats Card" id="card-stats">
             <Card className="w-[300px]">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Battery Level</CardTitle>
@@ -100,7 +118,7 @@ const ComponentShowcase = () => {
 
         {/* Badges Section */}
         <Section title="Badges" id="badges">
-          <ComponentCard title="Badge Variants">
+          <ComponentCard title="Badge Variants" id="badge-variants">
             <div className="flex flex-wrap gap-3">
               <Badge>Default</Badge>
               <Badge variant="secondary">Secondary</Badge>
@@ -112,7 +130,7 @@ const ComponentShowcase = () => {
 
         {/* Avatar Section */}
         <Section title="Avatars" id="avatars">
-          <ComponentCard title="Avatar Examples">
+          <ComponentCard title="Avatar Examples" id="avatar-examples">
             <div className="flex flex-wrap gap-3 items-center">
               <Avatar>
                 <AvatarImage src="https://github.com/shadcn.png" alt="User" />
@@ -130,21 +148,21 @@ const ComponentShowcase = () => {
 
         {/* Form Controls Section */}
         <Section title="Form Controls" id="forms">
-          <ComponentCard title="Switch">
+          <ComponentCard title="Switch" id="form-switch">
             <div className="flex items-center space-x-2">
               <Switch id="airplane-mode" />
               <Label htmlFor="airplane-mode">Airplane Mode</Label>
             </div>
           </ComponentCard>
 
-          <ComponentCard title="Checkbox">
+          <ComponentCard title="Checkbox" id="form-checkbox">
             <div className="flex items-center space-x-2">
               <Checkbox id="terms" />
               <Label htmlFor="terms">Accept terms and conditions</Label>
             </div>
           </ComponentCard>
 
-          <ComponentCard title="Radio Group">
+          <ComponentCard title="Radio Group" id="form-radio">
             <RadioGroup defaultValue="option-one">
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="option-one" id="option-one" />
@@ -157,14 +175,14 @@ const ComponentShowcase = () => {
             </RadioGroup>
           </ComponentCard>
 
-          <ComponentCard title="Input">
+          <ComponentCard title="Input" id="form-input">
             <div className="space-y-2 w-[300px]">
               <Label htmlFor="email">Email</Label>
               <Input type="email" id="email" placeholder="Email" />
             </div>
           </ComponentCard>
 
-          <ComponentCard title="Slider">
+          <ComponentCard title="Slider" id="form-slider">
             <div className="w-[300px]">
               <Slider defaultValue={[50]} max={100} step={1} />
             </div>
@@ -173,7 +191,7 @@ const ComponentShowcase = () => {
 
         {/* Progress Section */}
         <Section title="Progress" id="progress">
-          <ComponentCard title="Progress Bar">
+          <ComponentCard title="Progress Bar" id="progress-bars">
             <div className="space-y-4 w-[300px]">
               <Progress value={33} />
               <Progress value={66} />
@@ -184,7 +202,7 @@ const ComponentShowcase = () => {
 
         {/* Alert Section */}
         <Section title="Alerts" id="alerts">
-          <ComponentCard title="Alert">
+          <ComponentCard title="Alert" id="alert-info">
             <Alert className="w-[400px]">
               <Info className="h-4 w-4" />
               <AlertTitle>Heads up!</AlertTitle>
@@ -197,7 +215,7 @@ const ComponentShowcase = () => {
 
         {/* Tabs Section */}
         <Section title="Tabs" id="tabs">
-          <ComponentCard title="Tabs">
+          <ComponentCard title="Tabs" id="tabs-component">
             <Tabs defaultValue="account" className="w-[400px]">
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="account">Account</TabsTrigger>
@@ -241,7 +259,7 @@ const ComponentShowcase = () => {
 
         {/* Accordion Section */}
         <Section title="Accordion" id="accordion">
-          <ComponentCard title="Accordion">
+          <ComponentCard title="Accordion" id="accordion-component">
             <Accordion type="single" collapsible className="w-[400px]">
               <AccordionItem value="item-1">
                 <AccordionTrigger>Is it accessible?</AccordionTrigger>
@@ -261,7 +279,7 @@ const ComponentShowcase = () => {
 
         {/* Breadcrumb Section */}
         <Section title="Breadcrumb" id="breadcrumb">
-          <ComponentCard title="Breadcrumb">
+          <ComponentCard title="Breadcrumb" id="breadcrumb-component">
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
@@ -282,7 +300,7 @@ const ComponentShowcase = () => {
 
         {/* Skeleton Section */}
         <Section title="Skeleton" id="skeleton">
-          <ComponentCard title="Skeleton Loader">
+          <ComponentCard title="Skeleton Loader" id="skeleton-loader">
             <div className="flex items-center space-x-4">
               <Skeleton className="h-12 w-12 rounded-full" />
               <div className="space-y-2">
@@ -295,7 +313,7 @@ const ComponentShowcase = () => {
 
         {/* Table Section */}
         <Section title="Table" id="table">
-          <ComponentCard title="Table">
+          <ComponentCard title="Table" id="table-component">
             <Table className="w-[500px]">
               <TableHeader>
                 <TableRow>
@@ -322,7 +340,7 @@ const ComponentShowcase = () => {
 
         {/* Separator Section */}
         <Section title="Separator" id="separator">
-          <ComponentCard title="Separator">
+          <ComponentCard title="Separator" id="separator-component">
             <div className="w-[300px] space-y-4">
               <div>
                 <h4 className="text-sm font-medium">Section 1</h4>
@@ -339,7 +357,7 @@ const ComponentShowcase = () => {
 
         {/* Tooltip Section */}
         <Section title="Tooltip" id="tooltip">
-          <ComponentCard title="Tooltip">
+          <ComponentCard title="Tooltip" id="tooltip-component">
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -355,7 +373,7 @@ const ComponentShowcase = () => {
 
         {/* Calendar Section */}
         <Section title="Calendar" id="calendar">
-          <ComponentCard title="Calendar">
+          <ComponentCard title="Calendar" id="calendar-component">
             <Calendar
               mode="single"
               selected={date}
@@ -382,9 +400,9 @@ const Section = ({ title, id, children }: { title: string; id: string; children:
   );
 };
 
-const ComponentCard = ({ title, children }: { title: string; children: React.ReactNode }) => {
+const ComponentCard = ({ title, id, children }: { title: string; id: string; children: React.ReactNode }) => {
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
+    <div id={id} className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
       <h3 className="text-lg font-semibold text-slate-700 mb-4">{title}</h3>
       <div className="flex items-center justify-center min-h-[100px]">
         {children}

@@ -25,3 +25,7 @@ dist-ssr
 
 # Vercel
 .vercel
+
+# Figma exports
+figma-exports/
+debug-full-page.png
